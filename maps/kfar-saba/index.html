@@ -13,34 +13,34 @@
   #map { position:absolute; inset:0; background:#eef0ee; }
 
   /* Floating panel: legend + filters */
-  .panel { position:absolute; top:10px; right:10px; max-height:calc(100% - 20px); width:clamp(180px, 21vw, 220px); z-index:1000;
+  .panel { position:absolute; top:10px; right:10px; max-height:calc(100% - 20px); width:clamp(270px, 27vw, 340px); z-index:1000;
     background:rgba(255,255,255,.97); border-radius:10px; box-shadow:0 3px 14px rgba(0,0,0,.18);
     display:flex; flex-direction:column; overflow:hidden; transition:transform .25s ease, opacity .25s; }
   .panel.hidden { transform:translateX(calc(100% + 20px)); opacity:0; pointer-events:none; }
-  .ph { padding:9px 10px 7px; border-bottom:1px solid var(--line); }
-  .ph h1 { margin:0; font-size:14px; font-weight:700; line-height:1.25; }
-  .count { margin-top:0; font-size:11.5px; color:var(--muted); }
-  .count b { color:var(--accent); font-size:12.5px; }
-  .search { width:100%; margin-top:6px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:12px; }
+  .ph { padding:12px 14px 10px; border-bottom:1px solid var(--line); }
+  .ph h1 { margin:0; font-size:21px; font-weight:700; line-height:1.25; }
+  .count { margin-top:2px; font-size:15px; color:var(--muted); }
+  .count b { color:var(--accent); font-size:17px; }
+  .search { width:100%; margin-top:6px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:15px; }
   .search:focus { outline:2px solid var(--accent); outline-offset:-1px; border-color:transparent; }
   .actions { display:flex; gap:5px; margin-top:5px; }
-  .actions button { flex:1; padding:3px 0; border-radius:6px; font:inherit; font-size:12px; font-weight:500; cursor:pointer; border:1px solid var(--accent); }
+  .actions button { flex:1; padding:5px 0; border-radius:6px; font:inherit; font-size:15px; font-weight:500; cursor:pointer; border:1px solid var(--accent); }
   .btn-all { background:var(--accent); color:#fff; }
   .btn-clear { background:#fff; color:var(--accent); }
   .actions button:hover { filter:brightness(.95); }
-  .pb { padding:2px 6px 8px; overflow-y:auto; flex:1; }
-  .sec { font-size:11px; font-weight:700; color:var(--muted); margin:7px 4px 2px; letter-spacing:.02em; }
-  .item { display:flex; align-items:center; gap:7px; padding:2.5px 4px; border-radius:5px; cursor:pointer; user-select:none; font-size:12px; line-height:1.2; }
+  .pb { padding:4px 8px 10px; overflow-y:auto; flex:1; }
+  .sec { font-size:14px; font-weight:700; color:var(--muted); margin:7px 4px 2px; letter-spacing:.02em; }
+  .item { display:flex; align-items:center; gap:11px; padding:6px 6px; border-radius:6px; cursor:pointer; user-select:none; font-size:17px; font-weight:500; line-height:1.2; }
   .item:hover { background:#f2f4f3; }
   .item input { position:absolute; opacity:0; pointer-events:none; }
-  .sw { width:12px; height:12px; border-radius:50%; flex-shrink:0; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.25); position:relative; }
+  .sw { width:22px; height:22px; border-radius:50%; flex-shrink:0; border:2px solid #fff; box-shadow:0 0 0 1.5px rgba(0,0,0,.35); position:relative; }
   .item .lbl { flex:1; }
-  .item .n { font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; min-width:22px; text-align:left; }
+  .item .n { font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; min-width:22px; text-align:left; }
   .item.off .sw { background:#fff !important; box-shadow:0 0 0 1.5px #b9c0c7; }
   .item.off .lbl, .item.off .n { color:#a3aab2; text-decoration:line-through; }
   .item input:focus-visible + .sw { outline:2px solid var(--accent); outline-offset:2px; }
-  .chips { display:flex; flex-wrap:wrap; gap:3px; padding:1px 4px; }
-  .chip { font-size:10.5px; padding:1px 7px; border-radius:20px; border:1px solid var(--accent); background:var(--accent-soft); color:var(--accent); cursor:pointer; font-family:inherit; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; padding:1px 4px; }
+  .chip { font-size:14px; padding:3px 10px; border-radius:20px; border:1px solid var(--accent); background:var(--accent-soft); color:var(--accent); cursor:pointer; font-family:inherit; }
   .chip.off { background:#fff; color:#9aa2aa; border-color:#d3d8dc; text-decoration:line-through; }
 
   /* Corner controls */
@@ -140,7 +140,7 @@ const NAMES = {
   'מים,פסולת': 'מים ופסולת',
 };
 const nice = g => NAMES[g] || g.replace(/,/g, ', ').replace(/כמיה/g, 'כימיה');
-const PALETTE = ['#e6194b','#2f9e44','#3b5bdb','#f08c00','#9c36b5','#1098ad','#d6336c','#8d5524','#5c940d','#212f8f','#868e96','#0b7285'];
+const PALETTE = ['#d62728','#1f77b4','#2ca02c','#ff7f0e','#9467bd','#8c564b','#e377c2','#17becf','#bcbd22','#7f7f7f','#393b79','#000000'];
 
 const tally = k => { const m = new Map(); DATA.forEach(d => m.set(d[k], (m.get(d[k]) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); };
 const groups = tally('g'), statuses = tally('s');
@@ -175,7 +175,7 @@ document.getElementById('showAll').onclick = () => {
 document.getElementById('clearAll').onclick = () => { on.g.clear(); q.value = ''; render(); };
 
 // Map
-const map = L.map('map', { zoomControl: true, attributionControl: true });
+const map = L.map('map', { zoomControl: true, attributionControl: true, zoomSnap: 0.25 });
 const bases = {
   map: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
@@ -193,7 +193,7 @@ document.querySelectorAll('[data-base]').forEach(b => b.onclick = () => {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const layer = L.featureGroup().addTo(map);
 DATA.forEach(d => {
-  d.mk = L.circleMarker([d.lat, d.lon], { radius: 6.5, weight: 1.5, color: '#fff', fillColor: color[d.g], fillOpacity: .92 })
+  d.mk = L.circleMarker([d.lat, d.lon], { radius: 7, weight: 1.5, color: '#fff', fillColor: color[d.g], fillOpacity: .92 })
     .bindTooltip(esc(d.n), { direction: 'top', offset: [0, -6] })
     .bindPopup(`<div class="pp-name">${esc(d.n)}</div><div class="pp-what">${esc(d.m)}</div>
       <div class="pp-row"><span>כתובת:</span> ${esc(d.a)}</div>
